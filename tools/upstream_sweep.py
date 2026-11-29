@@ -66,6 +66,7 @@ THREADS = [
 OTHER_THREADS = [
     ("LimeGS/ink-sdk", 18, "our issue: offer ink-sdk -> VC3D object-store ink channels"),
     ("LimeGS/ink-sdk", 43, "our issue: ink_9um crashes on Windows in 0.1.1 (os.statvfs)"),
+    ("LimeGS/ink-sdk", 44, "their PR: fixes #43, closes #18 (canvas_rect in receipt)"),
 ]
 
 
