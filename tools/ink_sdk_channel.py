@@ -5,13 +5,16 @@ writing `probability*.npy` plus `INK_SDK_RECEIPT.json` per run. VC3D's object st
 surface channel: an image whose sides are whole multiples of the point grid ("20 pixels per grid
 step"). An ink-sdk map is generally NOT on that grid as written:
   * the render uses `--auto-crop`, so map pixel (0, 0) sits at the valid-point bounding box, not at
-    grid (0, 0) -- the renderer prints the offset to stdout, which the receipt does not keep;
+    grid (0, 0) -- the renderer prints the offset to stdout; ink-sdk receipts keep it as
+    `canvas_rect` since LimeGS/ink-sdk#44 (older receipts do not);
   * with an umbilicus, ink-sdk may transpose / flip rows / flip columns after rendering;
   * a 2.4 um source is pooled 4x (the remainder is trimmed), and `--roi` crops after pooling.
 This tool undoes each step using only the receipt and the mesh, and refuses whatever it cannot place
-exactly. The offset is recomputed with vc_render_tifxyz's own rule (bounding box of points whose x
-is finite and not -1, times render_scale / meta scale, floor at the low edge), and checked against
-the render shape the receipt records.
+exactly. The offset is also recomputed with vc_render_tifxyz's own rule (bounding box of points whose
+x is finite and not -1, times render_scale / meta scale, floor at the low edge) and checked against
+the render shape the receipt records. When the receipt has `canvas_rect` (the renderer's own report),
+that rectangle is used and the recomputation must agree with it exactly, or the run is refused; older
+receipts fall back to the recomputation.
 
 Then the channels go where segment_ink v2 puts them (tools/segment_ink.py): an importable store
 folder (default) or `vc_object_ingest --surface-channel`. Showing `ink*` channels in VC3D's Ink
@@ -167,9 +170,10 @@ def place(receipt: dict, prob: np.ndarray, seg_dir: Path, map_key: str) -> tuple
         auto_crop = bool(render.get("auto_crop"))
         orientation = render.get("orientation") or {}
         render_hw = tuple(render["shape_zyx"][1:])  # after ink-sdk's own orientation step
+        reported = render.get("canvas_rect")  # renderer frame, before ink-sdk orientation (ink-sdk#44)
     else:
         # A surface volume given directly: accept only a full-canvas render at an integer grid factor.
-        render_scale, auto_crop, orientation, render_hw = None, False, {}, None
+        render_scale, auto_crop, orientation, render_hw, reported = None, False, {}, None, None
 
     if render_scale is None:
         hw = (in_hw[0] * fy, in_hw[1] * fx)
@@ -183,6 +187,19 @@ def place(receipt: dict, prob: np.ndarray, seg_dir: Path, map_key: str) -> tuple
         orientation = {}
 
     (full_h, full_w), (cy0, cx0, ch, cw) = render_canvas(grid_hw, meta, render_scale, x, auto_crop)
+    crop_source = "recomputed"
+    if reported is not None:
+        try:
+            rect = tuple(int(reported[k]) for k in ("y", "x", "height", "width"))
+        except (KeyError, TypeError, ValueError):
+            raise PlacementError(f"receipt canvas_rect is malformed: {reported!r}") from None
+        if rect != (cy0, cx0, ch, cw):
+            raise PlacementError(
+                f"receipt canvas_rect (y0, x0, h, w) {rect} != recomputed {(cy0, cx0, ch, cw)}")
+        if rect[0] < 0 or rect[1] < 0 or rect[0] + rect[2] > full_h or rect[1] + rect[3] > full_w:
+            raise PlacementError(f"receipt canvas_rect {rect} falls outside the canvas {(full_h, full_w)}")
+        cy0, cx0, ch, cw = rect
+        crop_source = "receipt canvas_rect (= recomputed)"
     oriented_hw = (cw, ch) if orientation.get("traspuesta") else (ch, cw)
     if render_hw is not None and tuple(render_hw) != oriented_hw:
         raise PlacementError(f"recomputed render crop {oriented_hw} != receipt render shape {render_hw}")
@@ -206,7 +223,8 @@ def place(receipt: dict, prob: np.ndarray, seg_dir: Path, map_key: str) -> tuple
     record = {
         "map": map_key, "profile": receipt.get("profile_id"), "grid_hw": list(grid_hw),
         "canvas_hw": [full_h, full_w], "px_per_grid_step": [full_h // grid_hw[0], full_w // grid_hw[1]],
-        "crop_y0x0hw": [cy0, cx0, ch, cw], "auto_crop": auto_crop, "pool_yx": [fy, fx],
+        "crop_y0x0hw": [cy0, cx0, ch, cw], "crop_source": crop_source, "auto_crop": auto_crop,
+        "pool_yx": [fy, fx],
         "roi_origin_xy": [ox, oy], "orientation": {k: orientation.get(k) for k in
                                                    ("traspuesta", "filas_invertidas", "columnas_invertidas")},
     }
@@ -281,7 +299,8 @@ def main() -> None:
             rec.update(channel=name, run=str(run), tif=str(out))
             records.append(rec)
             print(f"channel {name}: {rec['canvas_hw'][0]}x{rec['canvas_hw'][1]} "
-                  f"({rec['px_per_grid_step'][0]} px/grid step), crop {rec['crop_y0x0hw']}, pool {rec['pool_yx']}")
+                  f"({rec['px_per_grid_step'][0]} px/grid step), crop {rec['crop_y0x0hw']} ({rec['crop_source']}), "
+                  f"pool {rec['pool_yx']}")
 
     meta = json.loads((seg_dir / "meta.json").read_text(encoding="utf-8"))
     work = (args.work or seg_dir.parent / "_ink_sdk_channels").resolve()
