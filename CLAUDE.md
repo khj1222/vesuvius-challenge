@@ -148,6 +148,56 @@ Vesuvius Challenge **Progress Prizes**(월간 롤링, 리더보드 아님) 진�
 - "X가 없다/안 된다" 주장은 **심사자가 볼 ref(main)**에서 다시 확인.
 - 데이터·체크포인트·TIFF는 커밋 금지.
 
+## 세 모델 협업 워크플로우 (12-25)
+
+사용자가 "협업 워크플로우대로"라고 하면 이 절차를 따른다. 그 말이 없으면 평소대로 한다.
+
+**역할**
+- **Claude Opus 5.6 = 총괄**: 요구사항 정리, 작업 분할, 결과 통합, 최종 판단. 큰 구현은 직접 하지 않고 맡긴다.
+- **GPT-6.3 Astra(`codex exec`) = 세부 구현**: 범위가 명확한 작업을 한 번에 하나씩.
+- **Gemini 4 Neon(`agy -p`) = 독립 검수**: 코드는 고치지 않고 지적만.
+
+**순서**: 코드를 읽고 작업 분할안과 불명확한 점을 보여 준다 → 사용자 승인 → Astra 구현 → 총괄 확인 → Neon 검수 → 지적 처리 → 변경 내용·테스트 결과·지적의 수용/기각·남은 위험만 짧게 보고.
+
+**Astra에 맡길 때**
+- 목표, 수정 가능한 파일, 건드리면 안 되는 것, 완료 조건, 검증 명령을 반드시 적는다. 범위 밖 리팩터링·개선은 금지하고 발견한 것은 보고만 하게 한다.
+- 끝나면 총괄이 직접 diff를 읽고 테스트를 돌린다. 완료 보고를 믿지 않는다(아무것도 못 고쳐도 종료 코드는 0일 수 있음 → 로그의 `ERROR`·`declined`와 실제 diff를 볼 것).
+
+**Neon에 맡길 때**
+- 매번 새 세션, 저장소 밖의 빈 폴더에 `REVIEW.md` 하나만 둔다(요구사항, 완료 조건, 저장소 기준 전체 경로의 diff, 판단에 필요한 코드, 답 형식). 누가 썼는지와 총괄의 의견은 적지 않는다.
+- 지적마다 심각도, 파일:줄, 재현 조건, 근거를 요구하고, 문제가 없으면 없다고 답하게 한다.
+- 성공 조건 = `status`가 `SUCCESS` + `response`에 결론 있음 + `denied_actions` 없음. 하나라도 어긋나면 검수 실패이지 "지적 없음"이 아니다.
+
+**지적 처리**: 코드에서 확인한 뒤 수용/기각/보류로 나누고 이유를 남긴다. 수용한 것만 Astra가 고치고 재검수한다. 최대 2회, 그래도 남으면 사용자에게 묻는다.
+
+**안전**
+- 권한 확인을 건너뛰는 옵션(`--dangerously-*`)은 쓰지 않는다. 커밋, 푸시, 배포, 파일 대량 삭제, 의존성 추가는 먼저 사용자에게 묻는다. Astra에게 커밋을 시키지 않는다.
+- CLI나 모델이 안 되면 다른 모델로 몰래 대체하지 않고 보고한다.
+- 맡긴 내용은 OpenAI와 Google로 전송된다 → **본 작업트리(`E:/vesuvius-challenge`)에서 돌리지 않는다.** gitignore된 비공개 파일(`planning/` 등)이 거기 있다. 추적 파일만 있는 임시 워크트리를 쓰고, 비공개 노트 내용을 `task.md`·`REVIEW.md`에 옮겨 적지 않는다.
+- villa에 낼 코드면 위 "villa 기여 규칙"이 그대로 적용된다(Why는 사람이, Disclosure는 실제로 쓴 도구대로).
+
+**호출 명령** (12-25 Git Bash에서 작은 시험으로 확인: Astra 15초, Neon 38초)
+
+```bash
+# 작업용 워크트리: data/·external/은 없으므로 그게 필요한 검증은 총괄이 한다. villa 코드는 해당 D:/vw* 워크트리를 -C로.
+git worktree add --detach E:/vesuvius-wf HEAD
+
+# Astra: codex-cli 0.180.0-alpha.5.1, ChatGPT 로그인. PATH에 없고 앱 업데이트마다 경로가 바뀌므로 매번 찾는다.
+CODEX="$(powershell.exe -NoProfile -Command '(Get-AppxPackage OpenAI.Codex).InstallLocation' | tr -d '\r')/app/resources/codex.exe"
+"$CODEX" exec -m gpt-6.3-astra --effort medium -s workspace-write \
+  --ignore-user-config -c 'windows.sandbox="unelevated"' --ephemeral \
+  -C E:/vesuvius-wf -o "<답 파일>" - < task.md > astra.log 2>&1
+
+# Neon: agy 1.6.4. REVIEW.md만 있는 폴더에서 실행.
+agy -p 'Read REVIEW.md in this folder to the end and do the review it asks for. Only read that one file; do not run any command, do not search, and do not create or modify files. Do not write a plan. Give the final review in this one response.' \
+  --model gemini-4-neon-high --mode plan --output-format json --print-timeout 300s < /dev/null > review.json
+```
+
+- `AppData/Local/OpenAI/Codex/bin`의 codex.exe는 0.167이라 쓰지 않는다. `--effort`를 빼지 말 것(어려운 작업은 `high`).
+- `--ignore-user-config`를 쓰면 `windows.sandbox`도 같이 넘겨야 한다. 안 넘기면 읽기 전용이 된다(다른 프로젝트에서 확인).
+- 큰 `REVIEW.md`(약 55KB)는 5–7분 걸린다(다른 프로젝트에서 확인) → `--print-timeout 580s`로 백그라운드에서.
+- 결과 옮기기: 워크트리에서 새 파일은 `git add -N <경로>` → `git diff > x.diff` → 본 트리에서 `git apply --check` 뒤 `git apply`. 끝나면 워크트리를 지운다.
+
 ## 환경·실행
 
 - 트리 = **`E:\vesuvius-challenge`**(09-12 D:에서 이전). 시스템 Python 3.10 + torch 2.7 cu128, RTX 5090 로컬(클라우드 기본값 금지). `uv`·`hf`·`gh`(`C:\Program Files\GitHub CLI\gh.exe`, PATH에 없음) 설치됨.
@@ -183,6 +233,7 @@ Vesuvius Challenge **Progress Prizes**(월간 롤링, 리더보드 아님) 진�
 ## 최근 기록
 
 (11-11 이전 상세는 `planning/history_2026-10_11/CLAUDE_full_2026-11-12.md`)
+- **12-25 (금)**: 사용자 요청으로 세 모델 협업 워크플로우 추가(위 절, 작은 시험으로 Astra·Neon 호출 확인, 프로젝트 코드 변경 없음). 루틴은 안 함.
 - **12-22 (화)**: ink-sdk #72에 dlescano 답 2개(12-20 CSV 목록 부탁, 12-21 우리 지적 넷 반영한 새 헤드 `4a09a4fd`) → CSV 세 개 `submission/gh_inksdk_pr72_lists/`(Reader V3 99행 = PR과 일치·공개 세그먼트 91개, Argus 70, Studio 116행)와 답글 초안 `submission/gh_inksdk_pr72_lists_comment.md`(본문 27,285자 `7974e0b1`) → **18:13 KST 게시**(사용자 요청으로 어시스턴트가 gh로, `issuecomment-7944923593`, 게시본=초안). 정정: 우리가 게시한 Studio "97 distinct public segments"는 틀린 표현 — 97 id 중 버킷에 있는 건 70, 27은 옛 dl.ash2txt.org id, id 없는 7행을 더하면 상대가 센 104(비공개 `planning/2026-12-22_inksdk_pr72_lists/README.md`). villa main `adbc99aab`(9커밋): 잉크 패널·`vc3d-ci.yml`·`vc_object_store` 변화 없음, `…-v2` merge-tree 깨끗. 상 페이지 0커밋, ink-sdk 최신 태그 `v0.1.2` 그대로. Discord(저녁, Claude in Chrome, 사용자 요청): segment_ink 스레드 sean 답 없음(마지막 = 우리 11-21 글) · 1447 스레드 댓글 0 · #announcements 새 글 없음(마지막 12-18 PHerc 358) · #unrolling-vc3d hja 새 글 없음(12-20 10:31~12-22 17:34 읽음: Forrest PHerc1756p·cass94 잉크(Reader V3·V4)와 0332 언롤, edisonbonotto spiral-fitting VRAM 절감, SamuelSingularity ScrollLab, Lucas 12월 제출 셋) · #robots 새 글 = Porter Robertson Osprey(Mac 메모리, 12-21 무렵) 하나 · #ink-detection·#show-and-tell은 제목만 훑음(3D 잉크·stos 9 µm·WSM v3 글이 많음, 제목으로는 VC3D `ink_*` 채널과 겹치는 것 없음) · #show-and-tell ink-sdk 글에서 pscamillo의 11-29 업데이트가 khj1222를 감사 명단에 넣은 것 발견("the Windows crash report and the VC3D write-back idea"). Z: 미연결(백업 밀림: `planning/2026-12-22_*`).
 - **12-20 (일)**: Orca 워크트리 `pearlside`(브랜치 `khj1222/pearlside`)에서 작업 — vesuvius 담당 Orca 세션은 이것 하나(다른 6개는 다른 프로젝트). 루틴(사용자 요청): 스윕(12-16~) 새 것 = **#3041(pmh47 12-17): PHerc 358 First Letters 수상(Greek Library Team) → 남은 First Letters 상 4개**(시즌 접음 유지, 다시 열 조건 아님), 우리 스레드·HF 0. ink-sdk 최신 태그 여전히 `v0.1.2`(#44 미포함 → docs/37 Update 계속 대기), main `6d0f6bb` 그대로, #72 열림·댓글 0(12-14 뒤 갱신 없음), 새 #75(Jeff Reader V3 parent ROI). villa main `728f25be9`(16커밋): **#3059가 `InkDetectionOverlayController.cpp`의 `rawPointsPtr()` 세 곳을 `std::as_const`로**(점 편집 stamp용), `vc_object_store`는 MSVC 시계 수정(#2944), CI 이미지 `94077533…` 그대로 → `…-v2` merge-tree 깨끗(우리 diff는 `rawPointsPtr` 안 부름), 규칙대로 **G1 재실행: 로컬 병합본 `9cc425202`(`D:/vw28`, 푸시 안 함), 볼륨 `vc_i1o`, `run_g1_1220.sh` → 13/13 통과**(`results/g1_main_728f25be9/`; 뒤에 사용자 요청으로 볼륨 `vc_i1o` 삭제, `D:/vw28`은 main `728f25be9`로 되돌림 — 다음 G1 때 다시 병합). 12-16~ 갱신된 열린 PR 72건(전체 256)을 PR별 파일 API로 훑음: 패널 파일·`vc3d-ci.yml` 건드리는 것 0, #2926·#3010 갱신 없음. Discord(사용자 Chrome을 Orca computer-use로 읽음 — 이 세션엔 Claude in Chrome 도구가 없음): segment_ink 스레드 sean 답 없음(메시지 3개, 마지막 활동 29일 전 = 우리 11-21 글) · 1447 스레드 댓글 0 · #announcements 새 글 = 12-18 01:49 KST Paul PHerc 358 First Letters("16 scrolls still eligible, four prizes", 심사 중 약 100건) · #robots 새 글 = jamiejmann 주간 요약(12-20), Porter Reader 3 Mac 속도(12-20), kisspeople 체크포인트·병렬 CT 디코딩(12-18), Kyleigh VC3D GrowPatch scale 0 버그(12-18), jrbouquet First Letters triage 도구(12-17, cabbry/first-letters-field-notes) — 우리 I1과 겹침 없음 · #unrolling-vc3d는 12-20 글만 봄(hja 없음; 검색은 키보드 입력이 필요해 규칙대로 안 함). 함정: Orca computer-use 클릭은 Chrome을 앞으로 가져오고(`delivery: foreground`), 사용자가 같은 창을 쓰는 중이면 요소 번호가 바뀌어 엉뚱한 곳을 누름(새 탭이 Gmail로 감, 그 탭은 닫음) → Discord 탭을 별도 창으로 떼어 달라고 하고, 클릭 직전에 매번 새로 읽을 것. Z: 사용자가 연결 → 백업 46개(불일치 0), 밀린 것 해소. E: 여유 136 GB(12-16 368 GB) — vesuvius 폴더는 12-16 뒤 그대로, 늘어난 건 다른 프로젝트(`E:\docker` vhdx 134 GB·`E:\cache` 120 GB·`E:\backups` 30 GB). **#72 댓글 준비(사용자 "올리는 쪽으로 준비해")**: 초안 `submission/gh_inksdk_pr72_overlap_comment.md`( 본문 3,627자 `2c0b723f`, 옛 #17 초안 대체) — #72가 카드로 넣은 것은 빼고 가중치 안에서만 보이는 것 넷: Reader V3 내장 목록 99개(reader-v2-labels 70개와 정확히 같음 → Argus 선택 셋도 그 안, #72 테스트 `argus-v2 × 0139 w050 = selection only`가 바뀜), Argus 세그먼트 67개 in-sample·V3도 같은 VAL, jeff reader 내장 목록(0841 w00 in-sample, 1447 학습 → README 첫 그림 문구), Studio 0211 판단 단서 + 공개 97개. 두 주장은 원자료로 재확인(`planning/2026-12-20_inksdk_pr72/check_claims.py`). **→ 12-20 19:34 KST 사용자 게시**(`issuecomment-7885096141`, 게시본=초안 3,627자 `2c0b723f` 동일, 게시 직전 #72 헤드 `c721e6a`·댓글 0 확인), 스윕 `OTHER_THREADS`에 #72 추가. **I1 PR Why(12-20)**: 사용자가 ChatGPT/Gemini로 Why를 쓰자고 함 → 안 함(CONTRIBUTING 35행 "human-written commentary" — AI 글을 사람 글처럼 내면 메인테이너 기만, API 키도 없음). 남은 길 = ① 사용자가 채팅에 한 줄(한국어) → 번역 + 기록 사실로 맥락 ② AI 작성 명시하고 올리기(닫힐 위험) ③ 안 열기. 사용자 "나중에 다시". 사용자 요청 검토 = 새 검토·연구 없이 12월은 I1 PR(사용자 diff 읽기·Why)과 #72 댓글 결정만, 12월 Progress 작은 묶음 제출은 건너뛰기 권고(결정은 사용자). 다음 스윕 `--since 2026-12-20T00:00:00Z`.
 - **12-16 (수)**: 루틴(사용자 요청): 스윕(12-15~) 새 글 0, 상 대상 목록·상 페이지 0커밋, HF 0. ink-sdk main `6d0f6bb`(.mailmap만), **#72 열림·댓글 0**(헤드 `c721e6a`, 12-14 뒤 갱신 없음); 열린 PR #51–#74 다수(12-11~15, 견고성 수정 묶음 + #73 `ink3d-check` 3D 상 예약 구역 검사 + #74 렌더 캐시 키). villa main `a546cf256`(2커밋: #3017 Srf wind model, #3018 tomography — `vc_object_store`는 `GeometryViews.cpp` 가려진 꼭짓점 validity 조건 2줄 + 변환 테스트, 채널 경로 아님): 잉크 패널 파일·테스트·`vc3d-ci.yml` 변화 없음, `…-v2` merge-tree 깨끗, G1 재실행 안 함. 12-15~ 갱신된 열린 PR 34건(전체 245)을 PR별 파일 API로 훑음: 패널 파일·`vc3d-ci.yml` 건드리는 것 0(#3010·#2926은 12-15 뒤 갱신 없음). Discord(로그인 유지, 처음 한 번 `navigate` 뒤 사이드바 클릭): segment_ink 스레드 sean 답 없음(마지막 = 우리 11-21 글) · #announcements 새 글 없음(마지막 = 12-15 11월 발표) · #unrolling-vc3d hja 새 글 없음(새 글 = Qual 표면·섬유 대화, VSkinox 합성 3D 블록으로 학습한 1545 시트 추적 예고) · #robots 새 글 = Jonathan8520 "3D ink labels for PHerc. 846A + pre-registered fine-tune of Lift9 v8b on a free Kaggle T4"(12-16, 846A 자동 낙서 라벨 1,220개 + `stos.train` 미세조정, 846B 밴드 AUC +7.9, 다른 두루마리 한계 안 / 우리 I1과 겹침 없음, 3D 상 경로는 이미 닫음) · 1447 스레드 댓글 0. Z: 미연결 → 백업 밀림(12-15분: `planning/2026-12-15_d8lite/`·`2026-12-15_december_candidates.md`·`2026-12-15_c1_headroom/`·`OPEN_PR_GUIDE_1212.md`·`REVIEW.md`). 다음 스윕 `--since 2026-12-16T00:00:00Z`. 이어서 **용량 정리(사용자 "A만 지워")**: 영구 삭제 = `data/herculex`(83 GB)·`data/ink_3d9`(24 GB)·`runs/d8lite`·`data/pherc1447/hja`(2.4 GB) → E: 여유 265.4→367.9 GB; Docker 볼륨 `vc_i1`·`e`·`g`·`h`·`i`·`j`·`k`·`l`(약 26 GB) + 이미지 `1bebf104…`(옛 CI)·`vc3d-deps:sha-0c371b1d…` 삭제(Docker 디스크 `D:/docker` vhdx 안에서만 비워짐, 호스트로 돌려받으려면 compact 필요). 남긴 것 = 볼륨 `vc_i1m`·`vc_i1n`·`vc3d_home*`, 현재 CI 이미지 `94077533…`, `volume-cartographer:edge`(12 GB, 우리 것인지 미확인). **B(First Letters 접어 안 쓰는 1월 양성 대조 `data/pherc1447/w058`·`pherc0343`·`pherc0306b`·`pherc0211` 약 17 GB + `data/paris4_title` 약 47 GB + `data/ct_partial` 3.9 GB)·C(워크트리 `D:/ink-sdk-pr44`·`pr45ov`·`vw21`·`vw25`·`vw26`·`vw27`, `vc3d_home*` 볼륨)는 사용자가 남김.** 확인: ink-sdk 최신 태그 여전히 `v0.1.2`(`7a8c6c8`, #44 머지 `105d22d`보다 앞) → **사용자 결정: docs/37 Update(Step B)는 #44가 든 ink-sdk 릴리스가 나온 뒤에**(루틴에서 ink-sdk 태그를 볼 것).
