@@ -59,7 +59,7 @@
 ### 업스트림 PR/이슈 (ScrollPrize/villa) — `tools/upstream_sweep.py`가 전부 본다
 | 번호 | 내용 | 상태 |
 |---|---|---|
-| **#3147** | (우리 PR, I1) VC3D Ink Detection 패널이 저장소 표면의 `ink`/`ink_*` 채널도 보여줌 | **12-25 20:05 KST 열림**(non-draft, 헤드 `7b0c95861`, 3파일 +313/−24, 리뷰어 자동 배정 hendrikschilling). Why = 사용자 말(한국어 → 번역, 본문에 밝힘), 체크박스 끔. 자동 종료: 14일 무활동(01-08 무렵) 또는 28일(01-22 무렵) |
+| **#3147** | (우리 PR, I1) VC3D Ink Detection 패널이 저장소 표면의 `ink`/`ink_*` 채널도 보여줌 | **12-25 20:05 KST 열림**(non-draft, 리뷰어 자동 배정 hendrikschilling). **헤드 = `2169120ad`**(villa-review 봇이 20:25 KST에 우리 `7b0c95861` 위에 직접 푸시, 3파일 +305/−48: 리비전 전환 때 옛 잉크가 남음·희소 지도가 Flip을 안 따라감·RGB 빨강/파랑 뒤바뀜 셋을 고침, 봇 "I recommend merging"; 우리가 diff를 읽고 타당 확인, main `54e1f07ad` 병합본 G1 13/13, 공식 CI의 VC3D 검사 전부 통과). 본문은 21:52 KST에 맞게 수정(게시본=초안 `ef843251`). 사람 리뷰 아직 없음. Why = 사용자 말(한국어 → 번역, 본문에 밝힘), 체크박스 끔. 자동 종료: 14일 무활동(01-08 무렵) 또는 28일(01-22 무렵) |
 | #2012 | 임계값 calibrate/apply(docs/27 도구 villa판) | 닫힘 10-21 bruniss "we dont recommend binarizing ink predictions", 답글 안 함 |
 | #1796 / #1703 / #1701 | Copy TTA / compile eager 폴백 / 패치 캐시 지문 | 머지 10-08 / 09-28 / 09-21 |
 | #1249 / #1234 | 커뮤니티 툴 목록 / striped TIFF | 머지 07-31 / 08-14 |
