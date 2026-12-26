@@ -421,6 +421,18 @@ not in villa: we asked the VC3D maintainers before opening a pull request and ha
 hand on the first version of the change: built with it, the panel lists and draws both maps on the w00
 surface; built from main, it offers nothing.
 
+### 19. Which depth direction shows the ink? — [docs/38](docs/38_ink_side_per_input.md)
+
+![Studio on three scrolls: the default map against the ink side](runs/ink_side/team_volumes_before_after.jpg)
+
+An ink model sees letters in one depth order of the stack and is nearly blind in the other.
+[ink-sdk](https://github.com/LimeGS/ink-sdk) saves both maps but presents one as the result, fixed per model.
+On our runs the right one depends on the input instead, and is the same for all five public 9 µm models we ran. On
+open-data surface volumes Studio's default map scores AUC 0.49–0.65 and its other map 0.87–0.96; on a
+stack rendered from a mesh, the four Reader-type models have the wrong default instead. Settle the side once
+per input and use it for every model. The usual shortcut, keeping the map that spreads more, fails on one of
+six segments, for all ten checkpoints we ran there.
+
 ---
 
 ## Upstream contributions to ScrollPrize/villa
@@ -556,6 +568,7 @@ vesuvius-challenge/
 │                           24 pseudo-label validation · 25 scouting
 │                           26-27, 29 thresholds · 28 9 µm fibres · 30-31 depth offsets
 │                           32, 37 ink maps in VC3D · 33-36 November measurements
+│                           38 which depth direction shows the ink
 │   └── images/          <- before/after figures
 ├── configs/             <- training configs where validation actually runs
 ├── tools/               <- ink_viz, the validation harness, depth measurement,
@@ -635,3 +648,6 @@ vesuvius-challenge/
 - [x] **Ink maps on VC3D surfaces after the object-store move** (2026-11-14/17) — segment_ink v2 and
       ink-sdk runs written as `ink_*` surface channels, placement checked to 0 px; the panel change that
       lists them is on our fork, not in villa ([docs/37](docs/37_ink_maps_as_vc3d_channels.md)).
+- [x] **The ink side depends on the input, not on the model** (2026-12-26) — five public 9 µm models, five
+      labelled segments and one mesh render; ink-sdk's per-model default is the blind map for one model
+      family on either kind of input ([docs/38](docs/38_ink_side_per_input.md)).

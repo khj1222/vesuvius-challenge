@@ -1,0 +1,30 @@
+{
+ "ink_sdk_mesh_render": {
+  "mesh_normal_points": "inward",
+  "sheet_side_decided": true,
+  "slope_vx_per_layer": -0.998,
+  "median_best_corr": 0.371,
+  "thresholds": {
+   "median_best_corr": 0.5,
+   "abs_slope": 0.5
+  },
+  "stack_decided": false,
+  "layer0_face": "undetermined",
+  "recommended_primary": null,
+  "reason": "geometry undetermined; nothing recommended"
+ },
+ "vc_render_flip_normals": {
+  "mesh_normal_points": "inward",
+  "sheet_side_decided": true,
+  "slope_vx_per_layer": 0.996,
+  "median_best_corr": 0.336,
+  "thresholds": {
+   "median_best_corr": 0.5,
+   "abs_slope": 0.5
+  },
+  "stack_decided": false,
+  "layer0_face": "undetermined",
+  "recommended_primary": null,
+  "reason": "geometry undetermined; nothing recommended"
+ }
+}

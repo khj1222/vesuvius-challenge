@@ -1,0 +1,171 @@
+{
+ "what": "PHerc1447 w058 (public team segment, 8.64 um surface volume): ink-sdk runs of 2026-11-21. No labels exist, so the ink side is the one that matches the team's published Reader V3 map.",
+ "runs": {
+  "ahn_s0": {
+   "profile": "v8in@pherc0306b-ahn-s0",
+   "ink_sdk_primary": "forward",
+   "corr_with_team_reader_v3": {
+    "forward": 0.7,
+    "reverse": 0.264
+   },
+   "std": {
+    "forward": 0.1371,
+    "reverse": 0.1747
+   },
+   "spread_p99_p50": {
+    "forward": 0.42,
+    "reverse": 0.4669
+   }
+  },
+  "ahn_s1": {
+   "profile": "v8in@pherc0306b-ahn-s1",
+   "ink_sdk_primary": "forward",
+   "corr_with_team_reader_v3": {
+    "forward": 0.696,
+    "reverse": 0.265
+   },
+   "std": {
+    "forward": 0.1411,
+    "reverse": 0.1753
+   },
+   "spread_p99_p50": {
+    "forward": 0.4294,
+    "reverse": 0.4669
+   }
+  },
+  "ahn_s2": {
+   "profile": "v8in@pherc0306b-ahn-s2",
+   "ink_sdk_primary": "forward",
+   "corr_with_team_reader_v3": {
+    "forward": 0.689,
+    "reverse": 0.276
+   },
+   "std": {
+    "forward": 0.1509,
+    "reverse": 0.1821
+   },
+   "spread_p99_p50": {
+    "forward": 0.4145,
+    "reverse": 0.4421
+   }
+  },
+  "argus_v2": {
+   "profile": "ink_9um@argus-v2",
+   "ink_sdk_primary": "forward",
+   "corr_with_team_reader_v3": {
+    "forward": 0.923,
+    "reverse": 0.179
+   },
+   "std": {
+    "forward": 0.191,
+    "reverse": 0.2269
+   },
+   "spread_p99_p50": {
+    "forward": 0.7451,
+    "reverse": 0.7255
+   }
+  },
+  "reader_v3_native": {
+   "profile": "ink_9um@reader-v3",
+   "ink_sdk_primary": "forward",
+   "corr_with_team_reader_v3": {
+    "forward": 1.0,
+    "reverse": 0.209
+   },
+   "std": {
+    "forward": 0.1218,
+    "reverse": 0.1465
+   },
+   "spread_p99_p50": {
+    "forward": 0.4745,
+    "reverse": 0.4627
+   }
+  },
+  "rectina_m4": {
+   "profile": "ink_9um@rectina-m4",
+   "ink_sdk_primary": "forward",
+   "corr_with_team_reader_v3": {
+    "forward": 0.883,
+    "reverse": 0.189
+   },
+   "std": {
+    "forward": 0.1248,
+    "reverse": 0.1426
+   },
+   "spread_p99_p50": {
+    "forward": 0.498,
+    "reverse": 0.4667
+   }
+  },
+  "seed43_rs": {
+   "profile": "ink_9um@scrollprize-seed43-step75000",
+   "ink_sdk_primary": "forward",
+   "corr_with_team_reader_v3": {
+    "forward": 0.435,
+    "reverse": 0.217
+   },
+   "std": {
+    "forward": 0.1384,
+    "reverse": 0.1477
+   },
+   "spread_p99_p50": {
+    "forward": 0.3922,
+    "reverse": 0.4196
+   }
+  },
+  "studio": {
+   "profile": "studio@softloss-20261023",
+   "ink_sdk_primary": "reverse",
+   "corr_with_team_reader_v3": {
+    "forward": 0.717,
+    "reverse": 0.234
+   },
+   "std": {
+    "forward": 0.202,
+    "reverse": 0.2387
+   },
+   "spread_p99_p50": {
+    "forward": 0.7077,
+    "reverse": 0.7157
+   }
+  },
+  "trace_v3b_rs": {
+   "profile": "ink_9um@trace-v3b-step5000",
+   "ink_sdk_primary": "forward",
+   "corr_with_team_reader_v3": {
+    "forward": 0.682,
+    "reverse": 0.255
+   },
+   "std": {
+    "forward": 0.1028,
+    "reverse": 0.1311
+   },
+   "spread_p99_p50": {
+    "forward": 0.3294,
+    "reverse": 0.4157
+   }
+  },
+  "v8in": {
+   "profile": "v8in@ink-8um-v8in",
+   "ink_sdk_primary": "forward",
+   "corr_with_team_reader_v3": {
+    "forward": 0.599,
+    "reverse": 0.265
+   },
+   "std": {
+    "forward": 0.1703,
+    "reverse": 0.1935
+   },
+   "spread_p99_p50": {
+    "forward": 0.3574,
+    "reverse": 0.3831
+   }
+  }
+ },
+ "summary": {
+  "runs": 10,
+  "ink_side_forward": 10,
+  "std_picks_ink_side": 0,
+  "spread_p99_p50_picks_ink_side": 3
+ }
+}
