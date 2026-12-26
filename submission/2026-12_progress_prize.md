@@ -3,7 +3,7 @@
 **Form:** https://docs.google.com/forms/d/e/1FAIpQLSf79zOCx905RYLP0LnlKZpOrlQfCu1oI7hApFwiQAPDJSwiew/viewform
 ("December 2026 Progress Prizes", from https://scrollprize.org/prizes; the form URL is round-specific.)
 **Deadline:** 2026-12-31 23:59 Pacific = 2027-01-01 16:59 KST.
-**Status:** DRAFT, not submitted. Hashes (body + one newline, sha256): field 4 1,612 characters `2f0a142a`, field 5 3,999 characters `30caa80d`.
+**Status:** DRAFT, not submitted. Hashes (body + one newline, sha256): field 4 1,734 characters `8fcffdf0`, field 5 3,999 characters `30caa80d`.
 
 ## Form answers
 
@@ -30,6 +30,7 @@ Pick the ink side per input, not per model (before/after images on three scrolls
   Before/after, Reader V3 on mesh renders of the same three scrolls: https://github.com/khj1222/vesuvius-challenge/blob/main/runs/ink_side/mesh_render_before_after.jpg
   Five public models side by side: https://github.com/khj1222/vesuvius-challenge/blob/main/runs/ink_side/five_models_ink_side.jpg
   Script and raw numbers: https://github.com/khj1222/vesuvius-challenge/blob/main/tools/ink_side_check.py , https://github.com/khj1222/vesuvius-challenge/tree/main/runs/ink_side
+  Proposed to ink-sdk (a console note and a README table, posted 2026-12-26): https://github.com/LimeGS/ink-sdk/issues/80
 Training lists of Reader V3, Argus and Studio, read from the checkpoints and published training data and used in ink-sdk's training-overlap registry (merged 2026-12-23): https://github.com/LimeGS/ink-sdk/pull/72
   My comments with the findings and the lists: https://github.com/LimeGS/ink-sdk/pull/72#issuecomment-7885096141 , https://github.com/LimeGS/ink-sdk/pull/72#issuecomment-7944923593
 ink-sdk on Windows: crash report and test of the fix (merged 2026-12-10): https://github.com/LimeGS/ink-sdk/issues/43 , https://github.com/LimeGS/ink-sdk/pull/44#issuecomment-7251668881
@@ -102,14 +103,14 @@ and publish.
 ## Not claimed here
 
 - villa #3147 (VC3D Ink Detection panel): the same work was in the November submission S1.
-- docs/32's two-model direction table: November S1. Field 5 says so.
+- docs/32's two-model direction table: November S1. docs/38 credits it.
 
 ## Checklist
 
 - [x] Live form checked 2026-12-26: same five questions as November.
 - [x] First version published 2026-12-26 (`cc0eb3f`); all 13 field-4 links returned 200.
-- [ ] User approves publishing the version with four more mesh renders; commit and push.
-- [ ] All field-4 links return 200 after the push.
+- [x] Version with four more mesh renders published 2026-12-26 (`754a7b9`); all 13 field-4 links returned 200.
+- [x] ink-sdk #80 posted 2026-12-26 and added to field 4.
 - [ ] User reads fields 4 and 5 once.
 - [ ] User pastes the fenced answers, accepts the Terms, submits.
 - [ ] Receipt compared with this file; mark it submitted.
