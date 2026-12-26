@@ -1,0 +1,86 @@
+{
+ "w00 (ink-sdk render)": {
+  "mesh_normal_points": "inward",
+  "sheet_side_decided": true,
+  "slope_vx_per_layer": -0.998,
+  "median_best_corr": 0.371,
+  "thresholds": {
+   "median_best_corr": 0.5,
+   "abs_slope": 0.5
+  },
+  "stack_decided": false,
+  "layer0_face": "undetermined",
+  "recommended_primary": null,
+  "reason": "geometry undetermined; nothing recommended"
+ },
+ "w00 (--flip-normals render)": {
+  "mesh_normal_points": "inward",
+  "sheet_side_decided": true,
+  "slope_vx_per_layer": 0.996,
+  "median_best_corr": 0.336,
+  "thresholds": {
+   "median_best_corr": 0.5,
+   "abs_slope": 0.5
+  },
+  "stack_decided": false,
+  "layer0_face": "undetermined",
+  "recommended_primary": null,
+  "reason": "geometry undetermined; nothing recommended"
+ },
+ "ag144 (ink-sdk render)": {
+  "mesh_normal_points": "inward",
+  "sheet_side_decided": true,
+  "slope_vx_per_layer": -1.096,
+  "median_best_corr": 0.142,
+  "thresholds": {
+   "median_best_corr": 0.5,
+   "abs_slope": 0.5
+  },
+  "stack_decided": false,
+  "layer0_face": "undetermined",
+  "recommended_primary": null,
+  "reason": "geometry undetermined; nothing recommended"
+ },
+ "ag174 (ink-sdk render)": {
+  "mesh_normal_points": "inward",
+  "sheet_side_decided": true,
+  "slope_vx_per_layer": -1.017,
+  "median_best_corr": 0.352,
+  "thresholds": {
+   "median_best_corr": 0.5,
+   "abs_slope": 0.5
+  },
+  "stack_decided": false,
+  "layer0_face": "undetermined",
+  "recommended_primary": null,
+  "reason": "geometry undetermined; nothing recommended"
+ },
+ "s1 (ink-sdk render)": {
+  "mesh_normal_points": "outward",
+  "sheet_side_decided": true,
+  "slope_vx_per_layer": -1.025,
+  "median_best_corr": 0.246,
+  "thresholds": {
+   "median_best_corr": 0.5,
+   "abs_slope": 0.5
+  },
+  "stack_decided": false,
+  "layer0_face": "undetermined",
+  "recommended_primary": null,
+  "reason": "geometry undetermined; nothing recommended"
+ },
+ "ag055 (ink-sdk render)": {
+  "mesh_normal_points": "undetermined",
+  "sheet_side_decided": false,
+  "slope_vx_per_layer": -0.931,
+  "median_best_corr": 0.18,
+  "thresholds": {
+   "median_best_corr": 0.5,
+   "abs_slope": 0.5
+  },
+  "stack_decided": false,
+  "layer0_face": "undetermined",
+  "recommended_primary": null,
+  "reason": "geometry undetermined; nothing recommended"
+ }
+}
