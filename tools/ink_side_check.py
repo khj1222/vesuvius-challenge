@@ -10,7 +10,7 @@ ink-sdk's receipt records. Paired differences use the same draws, so they are co
 
 Folders (made by the commands in docs/38):
   runs/c1_headroom/<segment>/<model>/   ink-sdk on the open-label surface volumes (team plane order)
-  runs/dec_direction/mesh_w00/<model>/  ink-sdk on the stack ink-sdk itself rendered from the PHerc0841 w00 mesh
+  runs/dec_direction/mesh_<name>/<model>/  ink-sdk on the stacks ink-sdk itself rendered from five meshes
 """
 from __future__ import annotations
 
@@ -24,32 +24,36 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = ROOT / "data/ink_9um/labels/openlabels9/_npy"
 VOLUME_RUNS = ROOT / "runs/c1_headroom"
-MESH_RUNS = ROOT / "runs/dec_direction/mesh_w00"
+MESH_RUNS = ROOT / "runs/dec_direction"
 MODELS = {"reader_v3": "Reader V3", "argus_v3": "Argus V3", "rectina_m4": "Rectina m4", "reader_v4": "Reader V4",
           "studio": "Studio"}
 SEGMENTS = {"pherc0841-w00": "PHerc0841 w00", "pherc0841-ag144": "PHerc0841 ag144",
             "pherc0841-ag174": "PHerc0841 ag174", "pherc0009b-ag055": "PHerc0009B ag055",
             "pherc0500p2-s1": "PHerc0500P2 s1"}
-MESH_CANVAS, MESH_CROP = (4220, 4760), (19, 19)  # full render canvas; ink-sdk's canvas_rect origin (y, x)
+# mesh renders: label segment, full render canvas (h, w) = 20 px per mesh point, folder of ink-sdk's render
+MESHES = {"mesh-w00": ("pherc0841-w00", (4220, 4760), "data/a_lite/PHerc0841_w00/_ink_sdk_real/render_mesh_pr44/render"),
+          "mesh-ag144": ("pherc0841-ag144", (4640, 4720), "runs/dec_direction/renders/ag144/render"),
+          "mesh-ag174": ("pherc0841-ag174", (3760, 4900), "runs/dec_direction/renders/ag174/render"),
+          "mesh-s1": ("pherc0500p2-s1", (5880, 3300), "runs/dec_direction/renders/s1/render"),
+          "mesh-ag055": ("pherc0009b-ag055", (7040, 5700), "runs/dec_direction/renders/ag055/render")}
 BLOCK, DRAWS, BINS = 256, 2000, 2048
 
 
 def run_dir(segment: str, model: str) -> Path:
-    if segment == "mesh-w00":
-        return MESH_RUNS / ("v3" if model == "reader_v3" else model)
+    if segment in MESHES:
+        return MESH_RUNS / segment.replace("-", "_") / ("v3" if (segment, model) == ("mesh-w00", "reader_v3") else model)
     return VOLUME_RUNS / segment / model
 
 
 def labels(segment: str) -> tuple[np.ndarray, np.ndarray]:
-    name = "pherc0841-w00" if segment == "mesh-w00" else segment
+    name = MESHES[segment][0] if segment in MESHES else segment
     ink, sup = (np.load(LABELS / f"{name}_{k}.npy") > 0 for k in ("inklabels", "supervision"))
-    if segment == "mesh-w00":  # labels to the native render canvas (nearest), then ink-sdk's auto-crop
-        h, w = MESH_CANVAS
+    if segment in MESHES:  # labels to the native render canvas (nearest), then ink-sdk's auto-crop
+        (h, w), folder = MESHES[segment][1:]
         yy = ((np.arange(h) + 0.5) * ink.shape[0] / h).astype(int)
         xx = ((np.arange(w) + 0.5) * ink.shape[1] / w).astype(int)
-        mh, mw = np.load(run_dir(segment, "reader_v3") / "probability.npy", mmap_mode="r").shape
-        y0, x0 = MESH_CROP
-        ink, sup = (a[np.ix_(yy, xx)][y0:y0 + mh, x0:x0 + mw] for a in (ink, sup))
+        c = json.loads((ROOT / folder / "RENDER_RECEIPT.json").read_text(encoding="utf-8"))["canvas_rect"]
+        ink, sup = (a[np.ix_(yy, xx)][c["y"]:c["y"] + c["height"], c["x"]:c["x"] + c["width"]] for a in (ink, sup))
     return ink, sup
 
 
@@ -155,12 +159,13 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("score")
     a.add_argument("--out", type=Path, required=True)
+    a.add_argument("--only", nargs="*", choices=[*SEGMENTS, *MESHES], help="score only these")
     b = sub.add_parser("figure")
     b.add_argument("--out", type=Path, required=True, help="folder that holds scores.json")
     b.add_argument("--size", type=int, default=1000)
     args = ap.parse_args()
     if args.cmd == "score":
-        names = [*SEGMENTS, "mesh-w00"]
+        names = args.only or [*SEGMENTS, *MESHES]
         with ProcessPoolExecutor(3) as pool:
             res = dict(zip(names, pool.map(score_segment, names)))
         args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -175,7 +180,8 @@ def main() -> None:
     draw(three, [("Human labels", None, None), ("Before: Studio, default map", "studio", "default"),
                  ("After: Studio, ink side", "studio", "ink"), ("Reader V3, ink side", "reader_v3", "ink")],
          scores, args.out / "team_volumes_before_after.jpg", args.size)
-    draw([("mesh-w00", "PHerc0841 w00, mesh input")],
+    draw([("mesh-w00", "PHerc0841 w00, mesh"), ("mesh-ag055", "PHerc0009B ag055, mesh"),
+          ("mesh-s1", "PHerc0500P2 s1, mesh")],
          [("Human labels", None, None), ("Before: Reader V3, default map", "reader_v3", "default"),
           ("After: Reader V3, ink side", "reader_v3", "ink"), ("Studio, default map", "studio", "default")],
          scores, args.out / "mesh_render_before_after.jpg", args.size)

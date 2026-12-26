@@ -427,11 +427,12 @@ surface; built from main, it offers nothing.
 
 An ink model sees letters in one depth order of the stack and is nearly blind in the other.
 [ink-sdk](https://github.com/LimeGS/ink-sdk) saves both maps but presents one as the result, fixed per model.
-On our runs the right one depends on the input instead, and is the same for all five public 9 µm models we ran. On
-open-data surface volumes Studio's default map scores AUC 0.49–0.65 and its other map 0.87–0.96; on a
-stack rendered from a mesh, the four Reader-type models have the wrong default instead. Settle the side once
-per input and use it for every model. The usual shortcut, keeping the map that spreads more, fails on one of
-six segments, for all ten checkpoints we ran there.
+On our runs the right one depends on how the segment was rendered instead, and is the same for all five public
+9 µm models we ran. On open-data surface volumes Studio's default map scores AUC 0.49–0.65 and its other map
+0.87–0.96. On ink-sdk's own renders of the same five segments (three scrolls) it is the four other readers whose
+default is blind: 0.50–0.64 against 0.81–0.95. Settle the side once per input and use it for every model. Two
+label-free rules for the side each failed once: the map that spreads more (PHerc1447 w058) and the outer-to-inner
+rule from the mesh's shape (PHerc0500P2 s1).
 
 ---
 
@@ -648,6 +649,6 @@ vesuvius-challenge/
 - [x] **Ink maps on VC3D surfaces after the object-store move** (2026-11-14/17) — segment_ink v2 and
       ink-sdk runs written as `ink_*` surface channels, placement checked to 0 px; the panel change that
       lists them is on our fork, not in villa ([docs/37](docs/37_ink_maps_as_vc3d_channels.md)).
-- [x] **The ink side depends on the input, not on the model** (2026-12-26) — five public 9 µm models, five
-      labelled segments and one mesh render; ink-sdk's per-model default is the blind map for one model
-      family on either kind of input ([docs/38](docs/38_ink_side_per_input.md)).
+- [x] **The ink side depends on the input, not on the model** (2026-12-26) — five public 9 µm models on five
+      labelled segments, as surface volumes and as mesh renders; ink-sdk's per-model default is the blind map
+      for one model family on either kind of input ([docs/38](docs/38_ink_side_per_input.md)).

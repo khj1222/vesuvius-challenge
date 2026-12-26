@@ -910,5 +910,613 @@
     ]
    }
   }
+ },
+ "mesh-ag144": {
+  "supervised_px": 983740,
+  "ink_px": 318252,
+  "blocks": 29,
+  "models": {
+   "reader_v3": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a",
+    "forward": {
+     "auc": 0.5477,
+     "ci95": [
+      0.488,
+      0.602
+     ],
+     "std": 0.0517
+    },
+    "reverse": {
+     "auc": 0.814,
+     "ci95": [
+      0.741,
+      0.875
+     ],
+     "std": 0.1305
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "argus_v3": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "2d887d2bffaadcefae1507bea269e04e1e79c47a6320cce6071d701b4089bbe3",
+    "forward": {
+     "auc": 0.5573,
+     "ci95": [
+      0.502,
+      0.617
+     ],
+     "std": 0.1141
+    },
+    "reverse": {
+     "auc": 0.8447,
+     "ci95": [
+      0.777,
+      0.9
+     ],
+     "std": 0.2334
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "rectina_m4": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "15e3814db216149d27dcbf0316999d9773c0a51d0dc24a3b561b07a4ad6f4e72",
+    "forward": {
+     "auc": 0.6405,
+     "ci95": [
+      0.569,
+      0.71
+     ],
+     "std": 0.0585
+    },
+    "reverse": {
+     "auc": 0.8331,
+     "ci95": [
+      0.763,
+      0.887
+     ],
+     "std": 0.1345
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "reader_v4": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb",
+    "forward": {
+     "auc": 0.5267,
+     "ci95": [
+      0.489,
+      0.56
+     ],
+     "std": 0.0499
+    },
+    "reverse": {
+     "auc": 0.8235,
+     "ci95": [
+      0.766,
+      0.873
+     ],
+     "std": 0.1104
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "studio": {
+    "ink_sdk_primary": "reverse",
+    "checkpoint_sha256": "96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90",
+    "forward": {
+     "auc": 0.6264,
+     "ci95": [
+      0.569,
+      0.679
+     ],
+     "std": 0.1104
+    },
+    "reverse": {
+     "auc": 0.8767,
+     "ci95": [
+      0.811,
+      0.924
+     ],
+     "std": 0.2203
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": true,
+    "wider_side": "reverse"
+   }
+  },
+  "vs_reader_v3": {
+   "argus_v3": {
+    "auc_diff": 0.0307,
+    "ci95": [
+     0.0146,
+     0.0488
+    ]
+   },
+   "rectina_m4": {
+    "auc_diff": 0.0191,
+    "ci95": [
+     0.0043,
+     0.0357
+    ]
+   },
+   "reader_v4": {
+    "auc_diff": 0.0095,
+    "ci95": [
+     -0.0164,
+     0.037
+    ]
+   },
+   "studio": {
+    "auc_diff": 0.0627,
+    "ci95": [
+     0.0305,
+     0.1024
+    ]
+   }
+  }
+ },
+ "mesh-ag174": {
+  "supervised_px": 1278954,
+  "ink_px": 289928,
+  "blocks": 37,
+  "models": {
+   "reader_v3": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a",
+    "forward": {
+     "auc": 0.5531,
+     "ci95": [
+      0.477,
+      0.623
+     ],
+     "std": 0.0847
+    },
+    "reverse": {
+     "auc": 0.8535,
+     "ci95": [
+      0.798,
+      0.9
+     ],
+     "std": 0.1235
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "argus_v3": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "2d887d2bffaadcefae1507bea269e04e1e79c47a6320cce6071d701b4089bbe3",
+    "forward": {
+     "auc": 0.5223,
+     "ci95": [
+      0.425,
+      0.609
+     ],
+     "std": 0.1834
+    },
+    "reverse": {
+     "auc": 0.8494,
+     "ci95": [
+      0.788,
+      0.904
+     ],
+     "std": 0.2231
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "rectina_m4": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "15e3814db216149d27dcbf0316999d9773c0a51d0dc24a3b561b07a4ad6f4e72",
+    "forward": {
+     "auc": 0.5772,
+     "ci95": [
+      0.504,
+      0.646
+     ],
+     "std": 0.09
+    },
+    "reverse": {
+     "auc": 0.8288,
+     "ci95": [
+      0.768,
+      0.882
+     ],
+     "std": 0.127
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "reader_v4": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb",
+    "forward": {
+     "auc": 0.5961,
+     "ci95": [
+      0.508,
+      0.678
+     ],
+     "std": 0.0778
+    },
+    "reverse": {
+     "auc": 0.8172,
+     "ci95": [
+      0.763,
+      0.865
+     ],
+     "std": 0.1065
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "studio": {
+    "ink_sdk_primary": "reverse",
+    "checkpoint_sha256": "96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90",
+    "forward": {
+     "auc": 0.5919,
+     "ci95": [
+      0.508,
+      0.663
+     ],
+     "std": 0.1638
+    },
+    "reverse": {
+     "auc": 0.8712,
+     "ci95": [
+      0.82,
+      0.917
+     ],
+     "std": 0.2124
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": true,
+    "wider_side": "reverse"
+   }
+  },
+  "vs_reader_v3": {
+   "argus_v3": {
+    "auc_diff": -0.0041,
+    "ci95": [
+     -0.0211,
+     0.0133
+    ]
+   },
+   "rectina_m4": {
+    "auc_diff": -0.0247,
+    "ci95": [
+     -0.0527,
+     0.0011
+    ]
+   },
+   "reader_v4": {
+    "auc_diff": -0.0363,
+    "ci95": [
+     -0.0565,
+     -0.0158
+    ]
+   },
+   "studio": {
+    "auc_diff": 0.0177,
+    "ci95": [
+     -0.0059,
+     0.0471
+    ]
+   }
+  }
+ },
+ "mesh-s1": {
+  "supervised_px": 2557437,
+  "ink_px": 544313,
+  "blocks": 72,
+  "models": {
+   "reader_v3": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a",
+    "forward": {
+     "auc": 0.5561,
+     "ci95": [
+      0.51,
+      0.605
+     ],
+     "std": 0.0417
+    },
+    "reverse": {
+     "auc": 0.9028,
+     "ci95": [
+      0.866,
+      0.935
+     ],
+     "std": 0.1264
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "argus_v3": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "2d887d2bffaadcefae1507bea269e04e1e79c47a6320cce6071d701b4089bbe3",
+    "forward": {
+     "auc": 0.5582,
+     "ci95": [
+      0.512,
+      0.608
+     ],
+     "std": 0.0828
+    },
+    "reverse": {
+     "auc": 0.9062,
+     "ci95": [
+      0.871,
+      0.935
+     ],
+     "std": 0.2258
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "rectina_m4": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "15e3814db216149d27dcbf0316999d9773c0a51d0dc24a3b561b07a4ad6f4e72",
+    "forward": {
+     "auc": 0.5552,
+     "ci95": [
+      0.499,
+      0.609
+     ],
+     "std": 0.0418
+    },
+    "reverse": {
+     "auc": 0.8818,
+     "ci95": [
+      0.843,
+      0.92
+     ],
+     "std": 0.1299
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "reader_v4": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb",
+    "forward": {
+     "auc": 0.5489,
+     "ci95": [
+      0.496,
+      0.605
+     ],
+     "std": 0.0395
+    },
+    "reverse": {
+     "auc": 0.8877,
+     "ci95": [
+      0.859,
+      0.917
+     ],
+     "std": 0.1126
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "studio": {
+    "ink_sdk_primary": "reverse",
+    "checkpoint_sha256": "96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90",
+    "forward": {
+     "auc": 0.5382,
+     "ci95": [
+      0.491,
+      0.586
+     ],
+     "std": 0.0823
+    },
+    "reverse": {
+     "auc": 0.9423,
+     "ci95": [
+      0.925,
+      0.957
+     ],
+     "std": 0.2093
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": true,
+    "wider_side": "reverse"
+   }
+  },
+  "vs_reader_v3": {
+   "argus_v3": {
+    "auc_diff": 0.0034,
+    "ci95": [
+     -0.0048,
+     0.0119
+    ]
+   },
+   "rectina_m4": {
+    "auc_diff": -0.021,
+    "ci95": [
+     -0.055,
+     0.0076
+    ]
+   },
+   "reader_v4": {
+    "auc_diff": -0.0151,
+    "ci95": [
+     -0.0307,
+     0.0018
+    ]
+   },
+   "studio": {
+    "auc_diff": 0.0395,
+    "ci95": [
+     0.0115,
+     0.072
+    ]
+   }
+  }
+ },
+ "mesh-ag055": {
+  "supervised_px": 3416812,
+  "ink_px": 762930,
+  "blocks": 68,
+  "models": {
+   "reader_v3": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a",
+    "forward": {
+     "auc": 0.577,
+     "ci95": [
+      0.517,
+      0.636
+     ],
+     "std": 0.0817
+    },
+    "reverse": {
+     "auc": 0.9465,
+     "ci95": [
+      0.926,
+      0.964
+     ],
+     "std": 0.1505
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "argus_v3": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "2d887d2bffaadcefae1507bea269e04e1e79c47a6320cce6071d701b4089bbe3",
+    "forward": {
+     "auc": 0.5847,
+     "ci95": [
+      0.53,
+      0.64
+     ],
+     "std": 0.1844
+    },
+    "reverse": {
+     "auc": 0.9502,
+     "ci95": [
+      0.928,
+      0.968
+     ],
+     "std": 0.2562
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "rectina_m4": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "15e3814db216149d27dcbf0316999d9773c0a51d0dc24a3b561b07a4ad6f4e72",
+    "forward": {
+     "auc": 0.6141,
+     "ci95": [
+      0.564,
+      0.664
+     ],
+     "std": 0.0837
+    },
+    "reverse": {
+     "auc": 0.9494,
+     "ci95": [
+      0.927,
+      0.967
+     ],
+     "std": 0.1538
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "reader_v4": {
+    "ink_sdk_primary": "forward",
+    "checkpoint_sha256": "d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb",
+    "forward": {
+     "auc": 0.5898,
+     "ci95": [
+      0.54,
+      0.639
+     ],
+     "std": 0.083
+    },
+    "reverse": {
+     "auc": 0.947,
+     "ci95": [
+      0.929,
+      0.963
+     ],
+     "std": 0.1329
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": false,
+    "wider_side": "reverse"
+   },
+   "studio": {
+    "ink_sdk_primary": "reverse",
+    "checkpoint_sha256": "96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90",
+    "forward": {
+     "auc": 0.5425,
+     "ci95": [
+      0.491,
+      0.595
+     ],
+     "std": 0.1692
+    },
+    "reverse": {
+     "auc": 0.954,
+     "ci95": [
+      0.935,
+      0.97
+     ],
+     "std": 0.2425
+    },
+    "ink_side": "reverse",
+    "primary_is_ink_side": true,
+    "wider_side": "reverse"
+   }
+  },
+  "vs_reader_v3": {
+   "argus_v3": {
+    "auc_diff": 0.0037,
+    "ci95": [
+     -0.0011,
+     0.0079
+    ]
+   },
+   "rectina_m4": {
+    "auc_diff": 0.0029,
+    "ci95": [
+     -0.0029,
+     0.0084
+    ]
+   },
+   "reader_v4": {
+    "auc_diff": 0.0005,
+    "ci95": [
+     -0.0078,
+     0.0092
+    ]
+   },
+   "studio": {
+    "auc_diff": 0.0075,
+    "ci95": [
+     -0.0018,
+     0.0169
+    ]
+   }
+  }
  }
 }
