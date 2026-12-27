@@ -194,6 +194,13 @@ decimals. On w00, Reader V3's 0.929 matches our earlier 0.930 from another infer
   [docs/32](32_segment_ink_vc3d.md) did for Reader V3 and noted that direction matters more than the checkpoint. New here: Studio follows the
   same side as the `ink9um` models, so its opposite default is blind exactly where theirs is right; what that costs, measured
   and shown on three scrolls; and the case where the spread shortcut fails.
+- **Two tools published shortly before this page make the same point for other inputs.** GANavyVet's
+  [vesuvius_depth_order_toolkit](https://github.com/GANavyVet/vesuvius_depth_order_toolkit) (2026-12-24 UTC) shows that
+  the default layer order hides the ink for `ink-8um-v8in` on three PHerc1447 windings, and tests both orders on one crop
+  against a reference map or labels.
+  sanhe's [atlas15k-recto](https://github.com/sanhe/vesuvius-tools/tree/main/atlas15k-recto) (2026-12-25 UTC) finds the
+  mirrored grids in ATLAS-15k from geometry; turning 108 of them raised Reader V4's mean AUC from 0.563 to 0.746 against
+  another model's map. It also warns that the amount of predicted ink is a poor guide to the side.
 - The Argus V3 card already lists Argus V3 and Reader V3 on the three PHerc0841 segments, on native renders
   (0.924 / 0.913 on w00). Our numbers are an independent run on pooled 2.4 µm volumes.
 - Studio's author checked depth order before training and found the stored order better on every row of that data,
