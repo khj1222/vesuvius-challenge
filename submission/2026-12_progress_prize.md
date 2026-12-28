@@ -3,7 +3,8 @@
 **Form:** https://docs.google.com/forms/d/e/1FAIpQLSf79zOCx905RYLP0LnlKZpOrlQfCu1oI7hApFwiQAPDJSwiew/viewform
 ("December 2026 Progress Prizes", from https://scrollprize.org/prizes; the form URL is round-specific.)
 **Deadline:** 2026-12-31 23:59 Pacific = 2027-01-01 16:59 KST.
-**Status:** DRAFT, not submitted. Hashes (body + one newline, sha256): field 4 1,747 characters `351060de`, field 5 4,294 characters `e5f5f26d`.
+**Status:** submitted 2026-12-28 13:31 KST. The Google Forms receipt matches this file in all five answers; fields 4
+and 5 are identical character for character. Hashes (body + one newline, sha256): field 4 1,747 characters `351060de`, field 5 4,294 characters `e5f5f26d`.
 
 ## Form answers
 
@@ -116,6 +117,6 @@ publish.
   field 4 unchanged.
 - [x] 2026-12-28: full recheck from the raw maps and the cited sources. All AUCs reproduced. Fixed: the 60-of-60 rule was
   not the one tested, the source of the Argus list, and missing credit to earlier work (field 5 and docs/38).
-- [ ] User reads fields 4 and 5 once.
-- [ ] User pastes the fenced answers, accepts the Terms, submits.
-- [ ] Receipt compared with this file; mark it submitted.
+- [x] Corrected version published 2026-12-28 (`ced095a`); all links returned 200.
+- [x] User pasted the fenced answers, accepted the Terms and submitted (2026-12-28 13:31 KST).
+- [x] Receipt e-mail compared with this file (2026-12-28): identical, hashes `351060de` and `e5f5f26d`.
