@@ -1,5 +1,5 @@
 {
- "what": "PHerc1447 w058 (public team segment, 8.64 um surface volume): ink-sdk runs of 2026-11-21. No labels exist, so the ink side is the one that matches the team's published Reader V3 map.",
+ "what": "PHerc1447 w058 (public team segment, 8.64 um surface volume): ink-sdk runs of 2026-11-21. Not scored against labels (public ones exist: huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces); the ink side is the one that matches the team's published Reader V3 map, see docs/38.",
  "runs": {
   "ahn_s0": {
    "profile": "v8in@pherc0306b-ahn-s0",

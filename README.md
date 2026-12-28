@@ -430,8 +430,8 @@ An ink model sees letters in one depth order of the stack and is nearly blind in
 On our runs the right one depends on how the segment was rendered instead, and is the same for all five public
 9 µm models we ran. On open-data surface volumes Studio's default map scores AUC 0.49–0.65 and its other map
 0.87–0.96. On ink-sdk's own renders of the same five segments (three scrolls) it is the four other readers whose
-default is blind: 0.50–0.64 against 0.81–0.95. Settle the side once per input and use it for every model. Two
-label-free rules for the side each failed once: the map that spreads more (PHerc1447 w058) and the outer-to-inner
+default is blind: 0.50–0.64 against 0.81–0.95. Settle the side once per input and use it for every model. Label-free
+rules for the side can fail: keeping the map that spreads or separates more (PHerc1447 w058), and the outer-to-inner
 rule from the mesh's shape (PHerc0500P2 s1).
 
 ---
