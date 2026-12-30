@@ -6,12 +6,12 @@
 11-12~12-28 = `planning/history_2026-12/CLAUDE_full_2026-12-28.md`(12-28 정리 직전 전체, 옛 "현재 상태"·"다음에 할 일" 원문).
 옛 결정의 이유·수치 출처·명령은 거기서 찾을 것. 새 기록은 아래 "현재 상태"를 갱신하고, 날짜별 로그는 짧게 "최근 기록"에만 쌓는다.
 
-## 현재 상태 (2026-12-28 기준, 이 절이 최우선)
+## 현재 상태 (2026-12-31 기준, 이 절이 최우선)
 
 **12-28 13:31 KST: 12월 제출 완료(사용자), 영수증=파일 대조 끝** — 다섯 칸 모두 같고 field 4·5는 해시까지 동일(`351060de`, `e5f5f26d`). 패키지 `submission/2026-12_progress_prize.md`. 내용 = docs/38(입력에 따라 잉크가 보이는 깊이 방향) + ink-sdk #72 학습 목록 + #43/#44. **수상 발표 대기**(지난 달들은 다음 달 11–15일).
 
 **기다리는 것**
-- **villa #3147**(I1 PR): 열림, 사람 리뷰 0. 마지막 활동 12-25 → 14일 규칙으로 **01-08 무렵**, 28일 규칙으로 01-22 무렵 자동 종료. 헤드 `2169120ad`는 봇 커밋이라 `D:/vw20`(`7b0c95861`)에는 없음 → 새 커밋 전에 포크를 먼저 fetch.
+- **villa #3147**(I1 PR): 열림, 사람 리뷰 0. 마지막 활동 12-25 → 14일 규칙으로 **01-08 무렵**, 28일 규칙으로 01-22 무렵 자동 종료. 헤드 `2169120ad`는 봇 커밋이라 `D:/vw20`(`7b0c95861`)에는 없음 → 새 커밋 전에 포크를 먼저 fetch. 12-31 새 main `521da2e01`(#3097 포함)에서도 병합 깨끗, G1 13/13.
 - **ink-sdk #80**: 댓글 0. PR을 보낼 수 있다고 적었으니 원하면 콘솔 한 줄 + README 표를 준비.
 - **#44가 든 ink-sdk 릴리스**(최신 태그 `v0.1.2`는 #44보다 앞): 나오면 docs/37 Update(Step B, 초안 `planning/2026-12-03_i1_pr_prep/docs37_update_draft.md`).
 
@@ -29,7 +29,7 @@
 2. **낸다면 무엇을**: 새 연구는 나란한 이미지 비교가 나오는 것이어야 하고, 시작 전에 villa 이슈·PR·지난 수상작에서 같은 주장을 먼저 검색.
 3. **ink-sdk #80**: 발표까지 답이 없으면 PR을 먼저 낼지, #80 본문에 villa #2629 출처를 덧붙일지.
 4. **villa #3147**이 리뷰 없이 닫히면 다시 열지.
-5. **정리**: Z: 백업(12-22부터 밀림), 안 쓰는 데이터·워크트리·Docker 볼륨(아래 "사용자 몫").
+5. ~~**정리**~~: Z: 백업과 큰 데이터 정리는 12-31에 끝남. 남은 작은 것(워크트리·Docker 볼륨 등)은 아래 "사용자 몫".
 
 날짜: **01-08 무렵** #3147 자동 종료 · 1월 중순 12월 수상 발표(추정).
 
@@ -88,13 +88,13 @@
 2. Discord(Chrome, 읽기만): segment_ink 스레드 `discord.com/channels/1079907749569237093/1564220086158495754`(sean 답) · **#unrolling-vc3d `discord.com/channels/1079907749569237093/1243576621722767412`(hja 답, 우리 답장 id `1573559626119643209`·`1574006019086876764`)** · #robots 1447 스레드 `1573990666806235207`(댓글) · #announcements(11월 수상 발표) · #robots 새 글 훑기. `find`로 ref를 잡고 `read_page`/`get_page_text`, 잘리면 스크린샷.
 3. villa main 확인: `git -C D:/vw20 fetch origin +refs/heads/main:refs/remotes/origin/main` → 잉크 오버레이 파일(`volume-cartographer/apps/VC3D/overlays/InkDetectionOverlayController.*`, `core/test/test_ink_detection_overlay.cpp`) 변화 + `git merge-tree --write-tree origin/main 2169120ad`(#3147 헤드; 포크에서 fetch) + 겹치는 열린 PR.
 3b. ~~846A·B 공개 버킷 감시~~ — 12-05 First Letters 접음으로 그만둠.
-4. 가끔: planning/·AGENTS.md를 `Z:\아카이브\vesuvius-local-only`에 동기화(새·바뀐 파일만 복사 → 해시 대조, 삭제 없음). 마지막 **12-20**(46개 — 12-12~12-20 밀린 것 전부, 최근 12일 바뀐 61개 해시 대조 불일치 0; 스크립트 `planning/sync_z_backup.py`).
+4. 가끔: planning/·AGENTS.md를 `Z:\아카이브\vesuvius-local-only`에 동기화(새·바뀐 파일만 복사 → 해시 대조, 삭제 없음). 마지막 **12-31**(밀린 것 전부, 불일치 0; 스크립트 `planning/sync_z_backup.py`).
 
 ### 사용자 몫 (선택, 미결)
 - Discord #ink-detection 입력창의 미전송 초안("PHerc.1667-iteration-0..5 model cards…") 삭제.
 - `tools/f1_intercolumn_gate.py`(미추적, F1 음성) 공개 여부.
 - playbook `ENTRY.md` 미커밋(11-21 큰 상 행 + 다른 세션 행 섞임) 커밋 여부.
-- 용량 정리(12-16에 큰 것은 지움, 아래는 사용자가 남긴 것): First Letters용 양성 대조 `data/pherc1447/w058`·`pherc0343`·`pherc0306b`·`pherc0211`(약 17 GB; w058은 docs/38의 원자료이기도 함) · `data/paris4_title`(약 47 GB) · `data/ct_partial`(약 15 GB, docs/38 메시 렌더 재실행용) · 워크트리 `D:/ink-sdk-pr44`·`pr45ov`·`vw21`·`vw25`·`vw26`·`vw27` · Docker `vc3d_home*`. **`D:/vw23`은 지우지 말 것**(ink-sdk 9 µm 레인).
+- 용량 정리(12-16·12-31에 큰 것은 지움, 아래는 사용자가 남긴 것): First Letters용 양성 대조 `data/pherc1447/w058`·`pherc0343`·`pherc0306b`·`pherc0211`(약 17 GB; w058은 docs/38의 원자료이기도 함) · `data/paris4_title`(약 11 GB) · `data/ct_partial`(약 19 GB, docs/38 메시 렌더 재실행용) · 워크트리 `D:/ink-sdk-pr44`·`pr45ov`·`vw21`·`vw25`·`vw26`·`vw27` · Docker `vc3d_home*`. **`D:/vw23`은 지우지 말 것**(ink-sdk 9 µm 레인).
 - 옛 커밋 `e6faf55` 이력의 개인 일정 줄(강제 푸시 여부) · 8·9월 submission 파일의 이메일 공개 여부.
 - `external/villa` 미추적 76GB는 유지(10-02 결정).
 
@@ -216,7 +216,7 @@ agy -p 'Read REVIEW.md in this folder to the end and do the review it asks for. 
 - 깊이 타깃 런 채점은 `infer --z-window 16:48` 필수(없으면 F1 0.80→0.53).
 - VC3D(C++) 빌드: 지금 main CI 이미지 = `ghcr.io/scrollprize/villa/volume-cartographer@sha256:1bebf104edbd…`(Ubuntu 26.04, 로컬에 있음, I1 스크립트 `planning/2026-11-02_i1_build/`). 옛 이미지 `ghcr.io/scrollprize/vc3d-deps/linux:sha-0c371b1d…`(5.26GB, `planning/2026-09-29_issue1893_build/README.md`). 테스트 빌드엔 `libsqlite3-dev` 설치 필요.
 - 렌더는 WSL의 Linux AppImage(`/opt/vc3d/squashfs-root`, `tools/render_wsl.sh`) — Windows 렌더러는 종료 단계에서 안 죽는 좀비가 된다. 렌더 방향은 `--flip-normals`가 팀 볼륨과 일치.
-- 데이터 `data/ink-dataset/`, `data/ink_9um/`(models_ext = 서드파티·dinovol·Reader), `data/first_letters/`, `data/a_lite/`(segment_ink·G3), `data/f1_paris4/`. 표면볼륨 ~86GB/세그먼트.
+- 데이터 `data/ink-dataset/`(12-31부터 라벨·마스크·예측만, 원본 볼륨은 `docs/08`대로 다시 받기), `data/ink_9um/`(models_ext = 서드파티·dinovol·Reader), `data/first_letters/`, `data/a_lite/`(segment_ink·G3), `data/f1_paris4/`. 표면볼륨 ~86GB/세그먼트.
 
 ## 함정 모음
 
